@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>☠ AANARCHY ☠ — Привилегии и информация</title>
+    <style>
+        :root {
+            --bg: #09090b;
+            --card: #121216;
+            --card-hover: #18181e;
+            --border: #271316;
+            --red: #ff1919;
+            --red-dark: #990f0f;
+            --text: #f4f4f5;
+            --muted: #a1a1aa;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body {
+            background-color: var(--bg);
+            background-image: radial-gradient(circle at 50% 0%, #2a0808 0%, var(--bg) 55%);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+        
+        header {
+            padding: 60px 0 40px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+        .logo {
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: 4px;
+            color: var(--red);
+            text-shadow: 0 0 25px rgba(255, 25, 25, 0.5);
+            margin-bottom: 10px;
+        }
+        .subtitle { color: var(--muted); font-size: 1.1rem; max-width: 620px; margin: 0 auto 24px; }
+        
+        .ip-badge {
+            display: inline-block;
+            background: #181012;
+            border: 1px solid #45161b;
+            color: #fff;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 1.05rem;
+            margin-bottom: 24px;
+            letter-spacing: 0.5px;
+        }
+        .ip-badge span { color: var(--red); font-weight: bold; }
+
+        .actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+        .btn {
+            padding: 13px 26px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--red), var(--red-dark));
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(255, 25, 25, 0.3);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(255, 25, 25, 0.5); }
+        .btn-outline {
+            background: var(--card);
+            color: var(--text);
+            border-color: #3f1d21;
+        }
+        .btn-outline:hover { border-color: var(--red); background: var(--card-hover); }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            margin: 50px 0 10px;
+            letter-spacing: 1px;
+        }
+        .section-desc { text-align: center; color: var(--muted); margin-bottom: 35px; font-size: 0.95rem; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 26px;
+            display: flex;
+            flex-direction: column;
+            transition: 0.25s;
+            position: relative;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--rank-color, var(--red));
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+        }
+        .card.featured {
+            border-color: #ff191966;
+            background: linear-gradient(180deg, #1b0d0f 0%, var(--card) 100%);
+        }
+        .badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--red);
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+        .rank-name {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--rank-color, #fff);
+            margin-bottom: 6px;
+        }
+        .rank-price {
+            font-size: 1.7rem;
+            font-weight: 900;
+            margin-bottom: 18px;
+            color: #fff;
+        }
+        .rank-price span { font-size: 0.9rem; font-weight: 500; color: var(--muted); }
+        
+        .perks { list-style: none; margin-bottom: 24px; flex-grow: 1; }
+        .perks li {
+            padding: 6px 0;
+            color: #d4d4d8;
+            font-size: 0.92rem;
+            border-bottom: 1px solid #1e1e24;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .perks li:last-child { border-bottom: none; }
+        .perks li::before { content: "▪"; color: var(--rank-color, var(--red)); font-weight: bold; }
+
+        .btn-buy {
+            width: 100%;
+            justify-content: center;
+            background: #1c1c22;
+            color: #fff;
+            border: 1px solid #32323c;
+        }
+        .card:hover .btn-buy {
+            background: var(--rank-color, var(--red));
+            border-color: var(--rank-color, var(--red));
+            color: #fff;
+        }
+
+        .manager-box {
+            background: var(--card);
+            border: 1px solid #3f1519;
+            border-radius: 16px;
+            padding: 32px;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .manager-box h3 { font-size: 1.4rem; margin-bottom: 10px; }
+        .manager-box p { color: var(--muted); margin-bottom: 20px; }
+
+        footer {
+            text-align: center;
+            padding: 25px 0;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+        .toast {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: var(--red);
+            color: #fff;
+            padding: 12px 22px;
+            border-radius: 10px;
+            font-weight: 700;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.3s;
+            box-shadow: 0 5px 20px rgba(255, 25, 25, 0.4);
+        }
+        .toast.show { opacity: 1; transform: translateY(-5px); }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="logo">☠ AANARCHY ☠</div>
+        <p class="subtitle">Уникальный проект на самописных плагинах (1.20.4 – 1.21+). Выбирай свой путь: хардкорная Анархия с рейдами или уютное СМП.</p>
+        <div class="ip-badge">IP: <span>andrianovanarchy.mc-serv.pro</span></div>
+        <div class="actions">
+            <button class="btn btn-primary" onclick="copyIP()">⚡ Скопировать IP сервера</button>
+            <a href="https://t.me" target="_blank" class="btn btn-outline">✈ Наш Telegram-канал</a>
+        </div>
+    </div>
+</header>
+<main class="container">
+    <h2 class="section-title">♛ ПРИВИЛЕГИИ СЕРВЕРА</h2>
+    <p class="section-desc">Выдача привилегий и донат-лома оформляется напрямую через официального менеджера в Telegram (<b>@managerandanar</b>)</p>
+
+    <div class="grid">
+        <div class="card" style="--rank-color: #F25C5C;">
+            <div class="rank-name">★ ГЕРОЙ</div>
+            <div class="rank-price">99 ₽ <span>/ навсегда</span></div>
+            <ul class="perks">
+                <li>Уникальный префикс в табе и чате</li>
+                <li>Набор <b>/kit hero</b> (железный сет Защита I, яблоки)</li>
+                <li>Команда <b>/feed</b> — утолить голод</li>
+                <li>Команда <b>/hat</b> — надеть блок на голову</li>
+                <li>До <b>3 приватов</b> рудами и <b>5 слотов</b> на /ah</li>
+            </ul>
+            <a href="#" class="btn btn-buy" data-rank="ГЕРОЙ (99 ₽)">Написать менеджеру</a>
+        </div>
+
+        <div class="card" style="--rank-color: #E04819;">
+            <div class="rank-name">◈ ГЕРМЕС</div>
+            <div class="rank-price">199 ₽ <span>/ навсегда</span></div>
+            <ul class="perks">
+                <li>Все возможности привилегии <b>Герой</b></li>
+                <li>Набор <b>/kit hermes</b> (алмазный меч, жемчуг)</li>
+                <li>Команда <b>/craft</b> — виртуальный верстак</li>
+                <li>До <b>4 приватов</b> рудами и <b>7 слотов</b> на /ah</li>
+                <li>Цветной чат без задержки анти-флуда</li>
+            </ul>
+            <a href="#" class="btn btn-buy" data-rank="ГЕРМЕС (199 ₽)">Написать менеджеру</a>
+        </div>
+
+        <div class="card" style="--rank-color: #9E1111;">
+            <div class="rank-name">❖ ГЕРЦОГ</div>
+            <div class="rank-price">349 ₽ <span>/ навсегда</span></div>
+            <ul class="perks">
+                <li>Все возможности привилегии <b>Гермес</b></li>
+                <li>Набор <b>/kit duke</b> (алмазная броня Защита I, TNT)</li>
+                <li>Команда <b>/ec</b> — эндер-сундук в любом месте</li>
+                <li>До <b>6 приватов</b> рудами и <b>9 слотов</b> на /ah</li>
+            </ul>
+            <a href="#" class="btn btn-buy" data-rank="ГЕРЦОГ (349 ₽)">Написать менеджеру</a>
+        </div>
+
+        <div class="card" style="--rank-color: #FFAA00;">
+            <div class="rank-name">⚡ ЗЕВС</div>
+            <div class="rank-price">599 ₽ <span>/ навсегда</span></div>
+            <ul class="perks">
+                <li>Все возможности привилегии <b>Герцог</b></li>
+                <li>Набор <b>/kit zeus</b> (алмазный сет Защита II, обсидиан)</li>
+                <li>Команда <b>/heal</b> — восстановить HP и голод</li>
+                <li>До <b>8 приватов</b> рудами и <b>12 слотов</b> на /ah</li>
+            </ul>
+            <a href="#" class="btn btn-buy" data-rank="ЗЕВС (599 ₽)">Написать менеджеру</a>
+        </div>
+
+        <div class="card featured" style="--rank-color: #FF1919;">
+            <div class="badge">Топ выбор</div>
+            <div class="rank-name">♛ АНДРИАН</div>
+            <div class="rank-price">999 ₽ <span>/ навсегда</span></div>
+            <ul class="perks">
+                <li>Максимальный игровой статус на сервере</li>
+                <li>Набор <b>/kit andrian</b> (Защита III, Острота IV, тотем)</li>
+                <li>Команда <b>/fix</b> — ремонт предметов в руке</li>
+                <li>До <b>10 приватов</b> рудами и <b>15 слотов</b> на /ah</li>
+                <li>Приоритетная поддержка от администрации</li>
+            </ul>
+            <a href="#" class="btn btn-buy" data-rank="АНДРИАН (999 ₽)">Написать менеджеру</a>
+        </div>
+
+        <div class="card" style="--rank-color: #a1a1aa;">
+            <div class="rank-name">⚙ ДОНАТ-ЛОМ</div>
+            <div class="rank-price">от 50 ₽ <span>/ пакеты</span></div>
+            <ul class="perks">
+                <li>Редкая валюта сервера, отображаемая в профиле</li>
+                <li>Начисление на аккаунт за 1 минуту</li>
+                <li>Доступно любое количество от 10 единиц</li>
+                <li>Бонус +15% при покупке от 500 лома</li>
+            </ul>
+            <a href="#" class="btn btn-buy" data-rank="ДОНАТ-ЛОМ">Заказать у менеджера</a>
+        </div>
+    </div>
+
+    <div class="manager-box">
+        <h3>💬 Как получить привилегию?</h3>
+        <p>Нажмите на кнопку под нужной позицией или напишите напрямую нашему менеджеру в Telegram (<b>@managerandanar</b>).<br>Укажите ваш <b>игровой ник</b> и выбранную привилегию — выдача занимает пару минут.</p>
+        <a href="https://t.me" target="_blank" class="btn btn-primary">✉ Написать @managerandanar в Telegram</a>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        ☠ AANARCHY ☠ • IP: andrianovanarchy.mc-serv.pro • Сервер не связан с Mojang AB.
+    </div>
+</footer>
+
+<div class="toast" id="toast">IP скопирован в буфер обмена!</div>
+
+<script>
+    const SERVER_IP = "andrianovanarchy.mc-serv.pro";
+    const MANAGER_TG = "managerandanar";
+
+    document.querySelectorAll(".btn-buy").forEach(btn => {
+        const rank = btn.getAttribute("data-rank");
+        const text = encodeURIComponent(`Привет! Хочу оформить позицию «${rank}» на сервере AANARCHY. Мой ник: `);
+        btn.href = `https://t.me{MANAGER_TG}?text=${text}`;
+        btn.target = "_blank";
+    });
+
+    function copyIP() {
+        navigator.clipboard.writeText(SERVER_IP);
+        const toast = document.getElementById("toast");
+        toast.textContent = `IP скопирован: ${SERVER_IP}`;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2500);
+    }
+</script>
+</body>
+</html>
