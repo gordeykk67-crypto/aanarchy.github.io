@@ -3,329 +3,367 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>☠ AANARCHY ☠ — Привилегии и информация</title>
+    <title>☠ AANARCHY ☠ — Официальный сайт проекта (1.20.4 – 1.21+)</title>
     <style>
         :root {
-            --bg: #09090b;
-            --card: #121216;
-            --card-hover: #18181e;
-            --border: #271316;
+            --bg: #08080a;
+            --card: #111115;
+            --card-hover: #17171d;
+            --border: #281215;
             --red: #ff1919;
-            --red-dark: #990f0f;
+            --red-dark: #9e0e0e;
             --text: #f4f4f5;
             --muted: #a1a1aa;
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; scroll-behavior: smooth; }
         body {
             background-color: var(--bg);
-            background-image: radial-gradient(circle at 50% 0%, #2a0808 0%, var(--bg) 55%);
+            background-image: radial-gradient(circle at 50% 0%, #2d0707 0%, var(--bg) 50%);
             color: var(--text);
             line-height: 1.6;
-            min-height: 100vh;
         }
         .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-        
-        header {
-            padding: 60px 0 40px;
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(8, 8, 10, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 0;
+        }
+        .nav-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .nav-logo { font-weight: 900; font-size: 1.3rem; color: var(--red); letter-spacing: 2px; text-decoration: none; }
+        .nav-links { display: flex; gap: 22px; flex-wrap: wrap; }
+        .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.92rem; font-weight: 600; transition: 0.2s; }
+        .nav-links a:hover { color: #fff; }
+
+        .hero {
+            padding: 80px 0 65px;
             text-align: center;
             border-bottom: 1px solid var(--border);
         }
-        .logo {
-            font-size: 3rem;
-            font-weight: 900;
-            letter-spacing: 4px;
-            color: var(--red);
-            text-shadow: 0 0 25px rgba(255, 25, 25, 0.5);
-            margin-bottom: 10px;
-        }
-        .subtitle { color: var(--muted); font-size: 1.1rem; max-width: 620px; margin: 0 auto 24px; }
-        
-        .ip-badge {
+        .version-pill {
             display: inline-block;
-            background: #181012;
-            border: 1px solid #45161b;
-            color: #fff;
-            padding: 8px 18px;
-            border-radius: 8px;
-            font-family: monospace;
-            font-size: 1.05rem;
-            margin-bottom: 24px;
-            letter-spacing: 0.5px;
-        }
-        .ip-badge span { color: var(--red); font-weight: bold; }
-
-        .actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-        .btn {
-            padding: 13px 26px;
-            border-radius: 10px;
+            background: #1d0c0e;
+            border: 1px solid #4d161c;
+            color: #ff6b6b;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.82rem;
             font-weight: 700;
-            font-size: 0.95rem;
+            margin-bottom: 18px;
+        }
+        .hero h1 {
+            font-size: clamp(2.4rem, 6vw, 4rem);
+            font-weight: 900;
+            letter-spacing: 5px;
+            color: var(--red);
+            text-shadow: 0 0 35px rgba(255, 25, 25, 0.45);
+            margin-bottom: 16px;
+        }
+        .hero p { color: var(--muted); font-size: 1.12rem; max-width: 680px; margin: 0 auto 30px; }
+
+        .ip-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            background: var(--card);
+            border: 1px solid #3f1519;
+            padding: 10px 14px 10px 22px;
+            border-radius: 12px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .ip-text { font-family: monospace; font-size: 1.15rem; font-weight: 700; color: #fff; }
+        .btn {
+            padding: 12px 24px;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 0.92rem;
             cursor: pointer;
             text-decoration: none;
-            transition: all 0.2s ease;
-            border: 1px solid transparent;
+            transition: 0.2s;
+            border: none;
             display: inline-flex;
             align-items: center;
             gap: 8px;
         }
-        .btn-primary {
+        .btn-red {
             background: linear-gradient(135deg, var(--red), var(--red-dark));
             color: #fff;
-            box-shadow: 0 4px 20px rgba(255, 25, 25, 0.3);
+            box-shadow: 0 4px 18px rgba(255, 25, 25, 0.3);
         }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(255, 25, 25, 0.5); }
-        .btn-outline {
-            background: var(--card);
-            color: var(--text);
-            border-color: #3f1d21;
-        }
-        .btn-outline:hover { border-color: var(--red); background: var(--card-hover); }
+        .btn-red:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(255, 25, 25, 0.5); }
+        .btn-dark { background: var(--card); color: var(--text); border: 1px solid #2e2e38; }
+        .btn-dark:hover { border-color: var(--red); background: var(--card-hover); }
 
-        .section-title {
-            text-align: center;
-            font-size: 1.8rem;
-            margin: 50px 0 10px;
-            letter-spacing: 1px;
-        }
-        .section-desc { text-align: center; color: var(--muted); margin-bottom: 35px; font-size: 0.95rem; }
+        .socials { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-            margin-bottom: 60px;
+        section { padding: 65px 0; border-bottom: 1px solid #16161c; }
+        .sec-head { text-align: center; margin-bottom: 42px; }
+        .sec-head h2 { font-size: 1.9rem; margin-bottom: 8px; letter-spacing: 1px; }
+        .sec-head p { color: var(--muted); font-size: 0.98rem; }
+
+        .modes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+        .mode-card {
+            background: linear-gradient(180deg, #160c0e 0%, var(--card) 100%);
+            border: 1px solid #3a161a;
+            border-radius: 16px;
+            padding: 30px;
         }
-        .card {
+        .mode-card h3 { font-size: 1.5rem; color: var(--red); margin-bottom: 10px; }
+        .mode-card p { color: #d4d4d8; margin-bottom: 16px; font-size: 0.96rem; }
+        .tag-list { display: flex; gap: 8px; flex-wrap: wrap; }
+        .tag { background: #1d1d24; color: #a1a1aa; padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; }
+
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+        .feat-card {
             background: var(--card);
             border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 26px;
-            display: flex;
-            flex-direction: column;
+            border-radius: 14px;
+            padding: 24px;
             transition: 0.25s;
-            position: relative;
         }
-        .card:hover {
-            transform: translateY(-4px);
-            border-color: var(--rank-color, var(--red));
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-        }
-        .card.featured {
-            border-color: #ff191966;
-            background: linear-gradient(180deg, #1b0d0f 0%, var(--card) 100%);
-        }
-        .badge {
-            position: absolute;
-            top: 16px;
-            right: 16px;
-            background: var(--red);
-            color: #fff;
-            font-size: 0.72rem;
-            font-weight: 800;
-            padding: 4px 10px;
-            border-radius: 20px;
-            text-transform: uppercase;
-        }
-        .rank-name {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: var(--rank-color, #fff);
-            margin-bottom: 6px;
-        }
-        .rank-price {
-            font-size: 1.7rem;
-            font-weight: 900;
-            margin-bottom: 18px;
-            color: #fff;
-        }
-        .rank-price span { font-size: 0.9rem; font-weight: 500; color: var(--muted); }
-        
-        .perks { list-style: none; margin-bottom: 24px; flex-grow: 1; }
-        .perks li {
-            padding: 6px 0;
-            color: #d4d4d8;
-            font-size: 0.92rem;
-            border-bottom: 1px solid #1e1e24;
+        .feat-card:hover { border-color: #5c1920; transform: translateY(-3px); }
+        .feat-icon { font-size: 1.7rem; margin-bottom: 10px; }
+        .feat-card h4 { font-size: 1.15rem; margin-bottom: 8px; color: #fff; }
+        .feat-card p { color: var(--muted); font-size: 0.9rem; }
+
+        .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+        .box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 26px; }
+        .box h3 { font-size: 1.25rem; margin-bottom: 16px; color: var(--red); }
+        .row-item {
             display: flex;
-            align-items: center;
-            gap: 8px;
+            justify-content: space-between;
+            padding: 9px 0;
+            border-bottom: 1px solid #1c1c22;
+            font-size: 0.92rem;
         }
-        .perks li:last-child { border-bottom: none; }
-        .perks li::before { content: "▪"; color: var(--rank-color, var(--red)); font-weight: bold; }
+        .row-item:last-child { border-bottom: none; }
+        .cmd-code { font-family: monospace; color: #ff6b6b; font-weight: 700; }
 
-        .btn-buy {
-            width: 100%;
-            justify-content: center;
-            background: #1c1c22;
-            color: #fff;
-            border: 1px solid #32323c;
-        }
-        .card:hover .btn-buy {
-            background: var(--rank-color, var(--red));
-            border-color: var(--rank-color, var(--red));
-            color: #fff;
-        }
-
-        .manager-box {
+        .rules-list { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+        .rule-item {
             background: var(--card);
-            border: 1px solid #3f1519;
-            border-radius: 16px;
-            padding: 32px;
-            text-align: center;
-            margin-bottom: 60px;
+            border-left: 3px solid var(--red);
+            padding: 14px 20px;
+            border-radius: 0 10px 10px 0;
+            font-size: 0.94rem;
+            color: #e4e4e7;
         }
-        .manager-box h3 { font-size: 1.4rem; margin-bottom: 10px; }
-        .manager-box p { color: var(--muted); margin-bottom: 20px; }
 
-        footer {
-            text-align: center;
-            padding: 25px 0;
-            border-top: 1px solid var(--border);
-            color: var(--muted);
-            font-size: 0.85rem;
+        .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; text-align: center; }
+        .step { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+        .step-num {
+            width: 36px; height: 36px; border-radius: 50%; background: var(--red); color: #fff;
+            font-weight: 900; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px;
         }
+
+        footer { text-align: center; padding: 30px 0; color: var(--muted); font-size: 0.86rem; }
         .toast {
-            position: fixed;
-            bottom: 25px;
-            right: 25px;
-            background: var(--red);
-            color: #fff;
-            padding: 12px 22px;
-            border-radius: 10px;
-            font-weight: 700;
-            opacity: 0;
-            pointer-events: none;
-            transition: 0.3s;
-            box-shadow: 0 5px 20px rgba(255, 25, 25, 0.4);
+            position: fixed; bottom: 24px; right: 24px; background: var(--red); color: #fff;
+            padding: 12px 22px; border-radius: 10px; font-weight: 700; opacity: 0; pointer-events: none; transition: 0.3s;
         }
-        .toast.show { opacity: 1; transform: translateY(-5px); }
+        .toast.show { opacity: 1; transform: translateY(-4px); }
     </style>
 </head>
 <body>
 
-<header>
+<nav>
+    <div class="container nav-inner">
+        <a href="#" class="nav-logo">☠ AANARCHY ☠</a>
+        <div class="nav-links">
+            <a href="#modes">Режимы</a>
+            <a href="#features">Особенности</a>
+            <a href="#guides">Приваты и команды</a>
+            <a href="#rules">Правила</a>
+            <a href="#start">Как зайти</a>
+        </div>
+    </div>
+</nav>
+
+<header class="hero">
     <div class="container">
-        <div class="logo">☠ AANARCHY ☠</div>
-        <p class="subtitle">Уникальный проект на самописных плагинах (1.20.4 – 1.21+). Выбирай свой путь: хардкорная Анархия с рейдами или уютное СМП.</p>
-        <div class="ip-badge">IP: <span>andrianovanarchy.mc-serv.pro</span></div>
-        <div class="actions">
-            <button class="btn btn-primary" onclick="copyIP()">⚡ Скопировать IP сервера</button>
-            <a href="https://t.me" target="_blank" class="btn btn-outline">✈ Наш Telegram-канал</a>
+        <div class="version-pill">⚡ Версии: 1.20.4 – 1.21.11+ • Вход без лицензии</div>
+        <h1>☠ AANARCHY ☠</h1>
+        <p>Атмосферный Minecraft-проект, полностью написанный на собственных плагинах. Никаких шаблонных сборок и лагов — честные рейды, живая экономика и два полноценных режима в одном хабе.</p>
+
+        <div class="ip-box">
+            <span class="ip-text">andrianovanarchy.mc-serv.pro</span>
+            <button class="btn btn-red" onclick="copyIP()">Скопировать IP</button>
+        </div>
+
+        <div class="socials">
+            <a href="https://t.me" target="_blank" class="btn btn-dark">✈ Telegram-канал</a>
+            <a href="https://tiktok.com" target="_blank" class="btn btn-dark">🎵 Наш TikTok</a>
+            <a href="https://t.me" target="_blank" class="btn btn-dark">💬 Связь с администрацией</a>
         </div>
     </div>
 </header>
-<main class="container">
-    <h2 class="section-title">♛ ПРИВИЛЕГИИ СЕРВЕРА</h2>
-    <p class="section-desc">Выдача привилегий и донат-лома оформляется напрямую через официального менеджера в Telegram (<b>@managerandanar</b>)</p>
-
-    <div class="grid">
-        <div class="card" style="--rank-color: #F25C5C;">
-            <div class="rank-name">★ ГЕРОЙ</div>
-            <div class="rank-price">99 ₽ <span>/ навсегда</span></div>
-            <ul class="perks">
-                <li>Уникальный префикс в табе и чате</li>
-                <li>Набор <b>/kit hero</b> (железный сет Защита I, яблоки)</li>
-                <li>Команда <b>/feed</b> — утолить голод</li>
-                <li>Команда <b>/hat</b> — надеть блок на голову</li>
-                <li>До <b>3 приватов</b> рудами и <b>5 слотов</b> на /ah</li>
-            </ul>
-            <a href="#" class="btn btn-buy" data-rank="ГЕРОЙ (99 ₽)">Написать менеджеру</a>
+<section id="modes">
+    <div class="container">
+        <div class="sec-head">
+            <h2>⚔ ДВА РЕЖИМА НА ОДНОМ СЕРВЕРЕ</h2>
+            <p>Выбирай мир прямо в хабе через компас — инвентарь каждого режима сохраняется отдельно</p>
         </div>
-
-        <div class="card" style="--rank-color: #E04819;">
-            <div class="rank-name">◈ ГЕРМЕС</div>
-            <div class="rank-price">199 ₽ <span>/ навсегда</span></div>
-            <ul class="perks">
-                <li>Все возможности привилегии <b>Герой</b></li>
-                <li>Набор <b>/kit hermes</b> (алмазный меч, жемчуг)</li>
-                <li>Команда <b>/craft</b> — виртуальный верстак</li>
-                <li>До <b>4 приватов</b> рудами и <b>7 слотов</b> на /ah</li>
-                <li>Цветной чат без задержки анти-флуда</li>
-            </ul>
-            <a href="#" class="btn btn-buy" data-rank="ГЕРМЕС (199 ₽)">Написать менеджеру</a>
-        </div>
-
-        <div class="card" style="--rank-color: #9E1111;">
-            <div class="rank-name">❖ ГЕРЦОГ</div>
-            <div class="rank-price">349 ₽ <span>/ навсегда</span></div>
-            <ul class="perks">
-                <li>Все возможности привилегии <b>Гермес</b></li>
-                <li>Набор <b>/kit duke</b> (алмазная броня Защита I, TNT)</li>
-                <li>Команда <b>/ec</b> — эндер-сундук в любом месте</li>
-                <li>До <b>6 приватов</b> рудами и <b>9 слотов</b> на /ah</li>
-            </ul>
-            <a href="#" class="btn btn-buy" data-rank="ГЕРЦОГ (349 ₽)">Написать менеджеру</a>
-        </div>
-
-        <div class="card" style="--rank-color: #FFAA00;">
-            <div class="rank-name">⚡ ЗЕВС</div>
-            <div class="rank-price">599 ₽ <span>/ навсегда</span></div>
-            <ul class="perks">
-                <li>Все возможности привилегии <b>Герцог</b></li>
-                <li>Набор <b>/kit zeus</b> (алмазный сет Защита II, обсидиан)</li>
-                <li>Команда <b>/heal</b> — восстановить HP и голод</li>
-                <li>До <b>8 приватов</b> рудами и <b>12 слотов</b> на /ah</li>
-            </ul>
-            <a href="#" class="btn btn-buy" data-rank="ЗЕВС (599 ₽)">Написать менеджеру</a>
-        </div>
-
-        <div class="card featured" style="--rank-color: #FF1919;">
-            <div class="badge">Топ выбор</div>
-            <div class="rank-name">♛ АНДРИАН</div>
-            <div class="rank-price">999 ₽ <span>/ навсегда</span></div>
-            <ul class="perks">
-                <li>Максимальный игровой статус на сервере</li>
-                <li>Набор <b>/kit andrian</b> (Защита III, Острота IV, тотем)</li>
-                <li>Команда <b>/fix</b> — ремонт предметов в руке</li>
-                <li>До <b>10 приватов</b> рудами и <b>15 слотов</b> на /ah</li>
-                <li>Приоритетная поддержка от администрации</li>
-            </ul>
-            <a href="#" class="btn btn-buy" data-rank="АНДРИАН (999 ₽)">Написать менеджеру</a>
-        </div>
-
-        <div class="card" style="--rank-color: #a1a1aa;">
-            <div class="rank-name">⚙ ДОНАТ-ЛОМ</div>
-            <div class="rank-price">от 50 ₽ <span>/ пакеты</span></div>
-            <ul class="perks">
-                <li>Редкая валюта сервера, отображаемая в профиле</li>
-                <li>Начисление на аккаунт за 1 минуту</li>
-                <li>Доступно любое количество от 10 единиц</li>
-                <li>Бонус +15% при покупке от 500 лома</li>
-            </ul>
-            <a href="#" class="btn btn-buy" data-rank="ДОНАТ-ЛОМ">Заказать у менеджера</a>
+        <div class="modes-grid">
+            <div class="mode-card">
+                <h3>☠ АНАРХИЯ</h3>
+                <p>Классическое выживание с полным отсутствием лишних запретов. Строй скрытые базы, защищай территорию рудами, выслеживай врагов и устраивай рейды с помощью TNT и криперов.</p>
+                <div class="tag-list">
+                    <span class="tag">Рейды TNT</span>
+                    <span class="tag">Приваты рудами</span>
+                    <span class="tag">PvP без правил</span>
+                    <span class="tag">Свежие вайпы</span>
+                </div>
+            </div>
+            <div class="mode-card">
+                <h3>✦ СМП ВЫЖИВАНИЕ</h3>
+                <p>Спокойный мир для совместного выживания, строительства городов, торговли и исследований с друзьями. Отдельная карта и независимый инвентарь, не пересекающийся с Анархией.</p>
+                <div class="tag-list">
+                    <span class="tag">Отдельный мир</span>
+                    <span class="tag">Свой инвентарь</span>
+                    <span class="tag">Торговля</span>
+                    <span class="tag">Общий чат и экономика</span>
+                </div>
+            </div>
         </div>
     </div>
+</section>
 
-    <div class="manager-box">
-        <h3>💬 Как получить привилегию?</h3>
-        <p>Нажмите на кнопку под нужной позицией или напишите напрямую нашему менеджеру в Telegram (<b>@managerandanar</b>).<br>Укажите ваш <b>игровой ник</b> и выбранную привилегию — выдача занимает пару минут.</p>
-        <a href="https://t.me" target="_blank" class="btn btn-primary">✉ Написать @managerandanar в Telegram</a>
+<section id="features">
+    <div class="container">
+        <div class="sec-head">
+            <h2>⚙ УНИКАЛЬНЫЕ СИСТЕМЫ ПРОЕКТА</h2>
+            <p>Каждый модуль сервера разработан специально для AANARCHY в едином чёрно-алом стиле</p>
+        </div>
+        <div class="features-grid">
+            <div class="feat-card">
+                <div class="feat-icon">🛡</div>
+                <h4>Приваты на рудах</h4>
+                <p>Никаких сложных крафтов: ставишь обычную руду из шахты — вокруг неё автоматически создаётся защищённый куб территории.</p>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon">📈</div>
+                <h4>Динамический скупщик (/buyer)</h4>
+                <p>Умная биржа из 45 товаров в 3 категориях: цены меняются в реальном времени в зависимости от спроса и предложения игроков.</p>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon">⚖</div>
+                <h4>Минималистичный аукцион (/ah)</h4>
+                <p>Удобная торговая площадка между игроками с живым поиском по названиям предметов и сортировкой по цене.</p>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon">⚔</div>
+                <h4>Боевой интерфейс в PvP</h4>
+                <p>При ударе панель справа переключается в режим боя: видны HP врага (включая золотые сердца), дистанция до него и пинг.</p>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon">🎁</div>
+                <h4>31-дневный Адвент (/advent)</h4>
+                <p>Ежедневные подарки на целый месяц: от Крышек и еды до зелий силы, тотемов бессмертия, шалкеров и незеритовой брони.</p>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon">🔐</div>
+                <h4>Надёжная защита аккаунтов</h4>
+                <p>Безопасная регистрация (/reg), заморозка действий до входа и автологин на 15 минут при случайном вылете интернета.</p>
+            </div>
+        </div>
     </div>
-</main>
+</section>
+
+<section id="guides">
+    <div class="container">
+        <div class="sec-head">
+            <h2>📖 ШПАРГАЛКА ИГРОКА</h2>
+            <p>Размеры приватов от руд и основные команды сервера</p>
+        </div>
+        <div class="two-col">
+            <div class="box">
+                <h3>⛏ Размеры приватов рудами</h3>
+                <div class="row-item"><span>Угольная руда</span><span><b>11 × 11 × 11</b> (R=5)</span></div>
+                <div class="row-item"><span>Железная руда</span><span><b>17 × 17 × 17</b> (R=8)</span></div>
+                <div class="row-item"><span>Золотая руда</span><span><b>25 × 25 × 25</b> (R=12)</span></div>
+                <div class="row-item"><span>Алмазная руда</span><span><b>33 × 33 × 33</b> (R=16)</span></div>
+                <div class="row-item"><span>Изумрудная руда</span><span><b>45 × 45 × 45</b> (R=22)</span></div>
+                <div class="row-item"><span>Древние обломки</span><span><b>61 × 61 × 61</b> (R=30)</span></div>
+            </div>
+            <div class="box">
+                <h3>⌨ Основные команды</h3>
+                <div class="row-item"><span class="cmd-code">/hub</span><span>Вернуться в хаб выбора режима</span></div>
+                <div class="row-item"><span class="cmd-code">/buyer</span><span>Открыть биржу скупщика</span></div>
+                <div class="row-item"><span class="cmd-code">/ah</span><span>Открыть аукцион игроков</span></div>
+                <div class="row-item"><span class="cmd-code">/advent</span><span>Забрать награду из календаря</span></div>
+                <div class="row-item"><span class="cmd-code">/kit</span><span>Меню доступных наборов</span></div>
+                <div class="row-item"><span class="cmd-code">/rg add &lt;ник&gt;</span><span>Добавить друга в приват</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="rules">
+    <div class="container">
+        <div class="sec-head">
+            <h2>📜 ПРАВИЛА ПРОЕКТА</h2>
+            <p>На сервере разрешены рейды, гриф и обман в рамках игрового процесса, но запрещено вредить работе проекта</p>
+        </div>
+        <div class="rules-list">
+            <div class="rule-item"><b>1.1 Запрещены читы и стороннее ПО:</b> любые чит-клиенты, X-Ray, автокликеры, баритон и моды, дающие нечестное преимущество в бою.</div>
+            <div class="rule-item"><b>1.2 Запрещены дюпы и лаг-машины:</b> намеренное создание механизмов для перегрузки сервера или использования уязвимостей карается перманентным баном по IP.</div>
+            <div class="rule-item"><b>1.3 Уважение в чате:</b> запрещена реклама сторонних проектов, спам, флуд, а также оскорбления родных и разжигание розни.</div>
+            <div class="rule-item"><b>1.4 Безопасность аккаунта:</b> используйте сложный пароль при регистрации (/reg). Администрация никогда не запрашивает ваш пароль.</div>
+        </div>
+    </div>
+</section>
+
+<section id="start">
+    <div class="container">
+        <div class="sec-head">
+            <h2>🚀 КАК НАЧАТЬ ИГРАТЬ?</h2>
+            <p>Подключение занимает меньше минуты</p>
+        </div>
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <h4>Запусти Minecraft</h4>
+                <p style="color: var(--muted); font-size: 0.9rem; margin-top: 6px;">Подойдёт любая версия от <b>1.20.4</b> до самой новой (лицензия не требуется).</p>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <h4>Добавь IP сервера</h4>
+                <p style="color: var(--muted); font-size: 0.9rem; margin-top: 6px;">Введи адрес <b>andrianovanarchy.mc-serv.pro</b> в разделе «Сетевая игра».</p>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <h4>Создай пароль</h4>
+                <p style="color: var(--muted); font-size: 0.9rem; margin-top: 6px;">При первом входе напиши в чат <b>/reg &lt;пароль&gt; &lt;пароль&gt;</b>.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">4</div>
+                <h4>Выбери режим</h4>
+                <p style="color: var(--muted); font-size: 0.9rem; margin-top: 6px;">Нажми ПКМ по компасу в хабе и отправляйся в <b>Анархию</b> или на <b>СМП</b>.</p>
+            </div>
+        </div>
+    </div>
+</section>
 
 <footer>
     <div class="container">
-        ☠ AANARCHY ☠ • IP: andrianovanarchy.mc-serv.pro • Сервер не связан с Mojang AB.
+        ☠ AANARCHY ☠ • IP: andrianovanarchy.mc-serv.pro • Telegram: @andrianovsmp
     </div>
 </footer>
 
 <div class="toast" id="toast">IP скопирован в буфер обмена!</div>
 
 <script>
-    const SERVER_IP = "andrianovanarchy.mc-serv.pro";
-    const MANAGER_TG = "managerandanar";
-
-    document.querySelectorAll(".btn-buy").forEach(btn => {
-        const rank = btn.getAttribute("data-rank");
-        const text = encodeURIComponent(`Привет! Хочу оформить позицию «${rank}» на сервере AANARCHY. Мой ник: `);
-        btn.href = `https://t.me{MANAGER_TG}?text=${text}`;
-        btn.target = "_blank";
-    });
-
     function copyIP() {
-        navigator.clipboard.writeText(SERVER_IP);
+        const ip = "andrianovanarchy.mc-serv.pro";
+        navigator.clipboard.writeText(ip);
         const toast = document.getElementById("toast");
-        toast.textContent = `IP скопирован: ${SERVER_IP}`;
+        toast.textContent = "IP скопирован: " + ip;
         toast.classList.add("show");
         setTimeout(() => toast.classList.remove("show"), 2500);
     }
